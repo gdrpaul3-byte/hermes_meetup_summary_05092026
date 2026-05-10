@@ -1,0 +1,16 @@
+# Local source materials used to build the page.
+05-09*
+0c583e15-9112-4c16-bb32-28729a569a3d.png
+9f7a033c-e5a6-4992-aede-484d72871ffe.webp
+ba24f2fe-c850-4362-9485-6b3ea31d1409.webp
+
+# Large original KakaoTalk image exports. The deployed site uses compressed
+# images in site-assets plus the single referenced video below.
+pics/*
+!pics/KakaoTalk_20260510_114500459.mp4
+
+# OS metadata and temporary verification output.
+desktop.ini
+**/desktop.ini
+verification-*.png
+pics-contact-sheet.jpg

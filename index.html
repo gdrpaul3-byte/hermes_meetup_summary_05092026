@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HSMU Makers Hermes 밋업 요약</title>
+  <meta name="description" content="HSMU Makers가 Hermes Agent Community Meetup @ Seoul 발표 내용을 처음 보는 학생도 이해할 수 있게 정리한 HTML 사이트">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231d;
+      --muted: #5e675f;
+      --paper: #f5f2ea;
+      --surface: #fffdf8;
+      --surface-2: #ebe6d9;
+      --line: #d8d0c1;
+      --teal: #176b5c;
+      --blue: #254e7a;
+      --amber: #f1c64c;
+      --rose: #b84e5b;
+      --purple: #7256a4;
+      --shadow: 0 18px 48px rgb(31 43 36 / 14%);
+      --content: min(1180px, calc(100vw - 32px));
+      --radius: 8px;
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Segoe UI", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--blue);
+      font-weight: 850;
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: 0.08em;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .skip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 50;
+      transform: translateY(-160%);
+      background: var(--ink);
+      color: white;
+      padding: 8px 12px;
+    }
+
+    .skip:focus {
+      transform: translateY(0);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--line);
+      background: rgb(245 242 234 / 94%);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar-inner {
+      width: var(--content);
+      margin: 0 auto;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: white;
+      flex: 0 0 auto;
+      font-size: 0.9rem;
+    }
+
+    .nav {
+      display: none;
+      gap: 16px;
+      align-items: center;
+      white-space: nowrap;
+      font-size: 0.92rem;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .hero {
+      background: #101a16;
+      color: white;
+    }
+
+    .hero-inner {
+      width: var(--content);
+      margin: 0 auto;
+      padding: 48px 0 38px;
+      display: grid;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 18px;
+      max-width: 820px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      border: 1px solid rgb(255 255 255 / 28%);
+      border-radius: 999px;
+      color: #ead58e;
+      padding: 3px 12px;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.14;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 900px;
+      font-size: 2.55rem;
+      font-weight: 950;
+    }
+
+    h1 span {
+      color: #f2e3ad;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      max-width: 760px;
+      color: #d7ded9;
+      font-size: 1.06rem;
+    }
+
+    .hero-media {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero-loop {
+      width: 100%;
+      border-radius: var(--radius);
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #050907;
+      border: 1px solid rgb(255 255 255 / 16%);
+      box-shadow: var(--shadow);
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .fact {
+      min-height: 94px;
+      padding: 14px;
+      border: 1px solid rgb(255 255 255 / 18%);
+      border-radius: var(--radius);
+      background: rgb(255 255 255 / 7%);
+      display: grid;
+      gap: 8px;
+      align-content: space-between;
+    }
+
+    .fact span {
+      color: #b5c1ba;
+      font-size: 0.78rem;
+      font-weight: 850;
+    }
+
+    .fact strong {
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .caption {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .hero .caption {
+      color: #b8c3bd;
+    }
+
+    main {
+      width: var(--content);
+      margin: 0 auto;
+      padding: 42px 0 96px;
+    }
+
+    .section {
+      padding: 42px 0;
+      scroll-margin-top: 84px;
+    }
+
+    .band {
+      margin-inline: calc((100vw - var(--content)) / -2);
+      padding-inline: calc((100vw - var(--content)) / 2);
+      background: var(--surface);
+      border-block: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      max-width: 780px;
+      font-size: 2rem;
+      font-weight: 950;
+    }
+
+    .section-head p {
+      max-width: 820px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .two,
+    .three {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+    }
+
+    .card p,
+    .card li {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    .number {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--teal);
+      color: white;
+      font-weight: 950;
+    }
+
+    .takeaway {
+      border-top: 4px solid var(--teal);
+    }
+
+    .takeaway:nth-child(2) {
+      border-top-color: var(--blue);
+    }
+
+    .takeaway:nth-child(3) {
+      border-top-color: var(--amber);
+    }
+
+    .takeaway:nth-child(4) {
+      border-top-color: var(--rose);
+    }
+
+    .takeaway:nth-child(5) {
+      border-top-color: var(--purple);
+    }
+
+    .note {
+      padding: 14px 16px;
+      border-left: 4px solid var(--amber);
+      background: #fff8dc;
+      border-radius: var(--radius);
+      color: #493b16;
+    }
+
+    .term {
+      appearance: none;
+      border: 0;
+      border-radius: 0;
+      padding: 0 2px;
+      color: var(--ink);
+      background: linear-gradient(transparent 56%, rgb(241 198 76 / 74%) 56%);
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .term:hover,
+    .term:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+      color: white;
+      background: var(--ink);
+    }
+
+    .session-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .session-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 1px 0 var(--line);
+      overflow: hidden;
+    }
+
+    .session-layout {
+      display: grid;
+      gap: 0;
+    }
+
+    .session-copy {
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .session-media {
+      margin: 0;
+      background: #101a16;
+      display: grid;
+      gap: 0;
+      align-content: start;
+    }
+
+    .session-media img,
+    .session-media video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .session-media figcaption {
+      padding: 10px 12px;
+      color: #d5ded8;
+      font-size: 0.84rem;
+    }
+
+    .session-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 850;
+    }
+
+    .pill {
+      display: inline-flex;
+      min-height: 30px;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--surface-2);
+      padding: 2px 9px;
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+
+    .session-card h3 {
+      font-size: 1.35rem;
+    }
+
+    .session-summary {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .catch-list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .detail-drawer {
+      border-top: 1px solid var(--line);
+      background: #faf7ef;
+    }
+
+    .detail-drawer summary {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 20px;
+      cursor: pointer;
+      font-weight: 950;
+      color: var(--ink);
+    }
+
+    .detail-drawer summary::marker {
+      color: var(--teal);
+    }
+
+    .detail-body {
+      padding: 0 20px 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .detail-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .detail-box h4 {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .detail-box p,
+    .detail-box li {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .detail-box ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .concept-diagram {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .flow-node {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 850;
+      text-align: center;
+    }
+
+    .repo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .repo-card {
+      min-height: 230px;
+      align-content: start;
+    }
+
+    .repo-card.featured {
+      border-color: var(--ink);
+      background: #fff8dc;
+    }
+
+    .repo-card img {
+      width: 100%;
+      border-radius: var(--radius);
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+
+    .repo-link {
+      width: fit-content;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 7px 12px;
+      background: white;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .glossary-panel {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 40;
+      width: min(360px, calc(100vw - 32px));
+      max-height: calc(100vh - 32px);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: width 160ms ease;
+    }
+
+    .glossary-panel:not(.is-open) {
+      width: 164px;
+    }
+
+    .glossary-panel:not(.is-open) .glossary-body {
+      display: none;
+    }
+
+    .glossary-toggle {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      background: var(--ink);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      cursor: pointer;
+      font-weight: 950;
+    }
+
+    .glossary-panel.is-open .glossary-toggle {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .glossary-body {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .glossary-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .glossary-title h2 {
+      font-size: 1.2rem;
+    }
+
+    .close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      cursor: pointer;
+      font-weight: 950;
+    }
+
+    .glossary-body p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .glossary-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .glossary-tags button {
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      cursor: pointer;
+      color: var(--ink);
+      padding: 2px 9px;
+      font-size: 0.86rem;
+      font-weight: 850;
+    }
+
+    .footer {
+      background: #101a16;
+      color: white;
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      width: var(--content);
+      margin: 0 auto;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer p {
+      margin: 0;
+      color: #b8c3bd;
+    }
+
+    @media (min-width: 760px) {
+      h1 {
+        font-size: 3.85rem;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1.02fr 0.98fr;
+        padding-top: 64px;
+      }
+
+      .facts {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .session-layout {
+        grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      }
+
+      .detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .repo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1040px) {
+      .nav {
+        display: flex;
+      }
+
+      h1 {
+        font-size: 4.8rem;
+      }
+
+      .section-head h2 {
+        font-size: 2.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">HM</span>
+        <span>HSMU Makers</span>
+      </div>
+      <nav class="nav" aria-label="주요 섹션">
+        <a href="#how-to-use">사용법</a>
+        <a href="#takeaways">핵심</a>
+        <a href="#sessions">발표별 상세</a>
+        <a href="#repos">GitHub</a>
+        <a href="#sources">검토 메모</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">HSMU Makers 공유 자료</span>
+        <h1 id="page-title">HSMU Makers <span>Hermes 밋업 요약</span></h1>
+        <p>
+          2026년 5월 9일 <strong>Hermes Agent Community Meetup @ Seoul</strong>에서 나온 발표를
+          발표를 보지 않은 학생도 따라갈 수 있게 다시 구성했습니다. 먼저 핵심만 잡고, 각 발표 카드에서
+          “발표 디테일 보기”를 열어 실제 데모와 가져갈 포인트를 확인하세요.
+        </p>
+        <div class="facts" aria-label="행사 핵심 정보">
+          <div class="fact"><span>일시</span><strong>2026.05.09 14:00-18:00</strong></div>
+          <div class="fact"><span>장소</span><strong>Sionic AI B1, 서울 강남구 도곡동</strong></div>
+          <div class="fact"><span>성격</span><strong>Hermes Agent 데모 중심 커뮤니티 밋업</strong></div>
+          <div class="fact"><span>HSMU 관점</span><strong>동아리 운영과 제작 워크플로우 참고자료</strong></div>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <video class="hero-loop" src="pics/KakaoTalk_20260510_114500459.mp4" poster="site-assets/opening.webp" autoplay muted loop playsinline controls preload="metadata"></video>
+        <figcaption class="caption">현장 영상은 상단에서 반복 재생되도록 배치했습니다. 발표 내용은 아래 세션 카드에서 자세히 확인할 수 있습니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <main id="main">
+    <section class="section band" id="how-to-use" aria-labelledby="how-title" data-audience="non-attendee-guide">
+      <div class="section-head">
+        <h2 id="how-title">이 웹사이트 사용법</h2>
+        <p>발표를 못 본 학생이 “무슨 얘기였고, 우리 동아리에서 뭘 해볼 수 있나”를 빠르게 잡는 순서입니다.</p>
+      </div>
+      <div class="grid two">
+        <article class="card">
+          <span class="number">1</span>
+          <h3>먼저 핵심 5개를 읽기</h3>
+          <p>아래 핵심 섹션은 발표 전체를 HSMU Makers 관점으로 다시 요약한 부분입니다.</p>
+        </article>
+        <article class="card">
+          <span class="number">2</span>
+          <h3>관심 세션의 디테일 열기</h3>
+          <p>각 발표 카드의 <strong>발표 디테일 보기</strong>를 열면 발표 흐름, 데모 의미, HSMU 실습 아이디어가 나옵니다.</p>
+        </article>
+        <article class="card">
+          <span class="number">3</span>
+          <h3>노란 밑줄 용어 누르기</h3>
+          <p>예: <button class="term" data-term="ai-agent">AI 에이전트</button>, <button class="term" data-term="kanban">칸반</button>, <button class="term" data-term="vector-graph-db">벡터 검색과 그래프 DB</button>를 누르면 옆에 사전이 뜹니다.</p>
+        </article>
+        <article class="card">
+          <span class="number">4</span>
+          <h3>repo는 바로 눌러 보기</h3>
+          <p>Salomon의 <a href="https://github.com/Salomondiei08/oh-my-hermes" target="_blank" rel="noopener">oh-my-hermes</a>처럼 발표에서 실제 공유된 repo는 카드와 하단 목록에 연결했습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="takeaways" aria-labelledby="takeaways-title">
+      <div class="section-head">
+        <h2 id="takeaways-title">HSMU Makers가 먼저 잡아야 할 핵심</h2>
+        <p>이 밋업은 “AI를 답변기에서 작업자로 바꾸는 방법”을 다뤘습니다. 중요한 건 모델 자체보다 기억, 상태, 도구, 검증, 운영입니다.</p>
+      </div>
+      <div class="grid three">
+        <article class="card takeaway">
+          <h3>1. Hermes는 오래 일하는 AI 작업자다</h3>
+          <p><button class="term" data-term="ai-agent">AI 에이전트</button>는 답만 하는 챗봇이 아니라 GitHub, 브라우저, 파일, 배포 도구를 연결해 실제 작업을 진행합니다.</p>
+        </article>
+        <article class="card takeaway">
+          <h3>2. 상태가 보여야 믿고 맡길 수 있다</h3>
+          <p><button class="term" data-term="kanban">칸반</button>, Done/Blocked, Finish Tool은 AI가 일을 끝냈는지, 막혔는지, 사람이 개입해야 하는지 알려주는 계기판입니다.</p>
+        </article>
+        <article class="card takeaway">
+          <h3>3. 스킬은 동아리 노하우의 저장 방식이다</h3>
+          <p><button class="term" data-term="skill">스킬</button>은 반복 작업 절차서입니다. HSMU Makers 회의록 정리, GitHub 이슈 분류, 배포 체크리스트를 스킬로 만들 수 있습니다.</p>
+        </article>
+        <article class="card takeaway">
+          <h3>4. 한국형 자동화는 로컬 맥락이 중요하다</h3>
+          <p>K-Skill은 HWP, 국내 부동산, 날씨, KBO 같은 한국 서비스와 파일 형식을 다룹니다. 학교와 동아리 업무에도 바로 연결됩니다.</p>
+        </article>
+        <article class="card takeaway">
+          <h3>5. 제품은 데모보다 검증이 어렵다</h3>
+          <p>페르소나 평가, 메모리 오염 방지, 실패 기록은 “작동했다”를 넘어 “믿고 쓸 수 있다”로 가기 위한 장치입니다.</p>
+        </article>
+        <article class="card takeaway">
+          <h3>동아리 실습 후보</h3>
+          <ul>
+            <li>HSMU GitHub 이슈를 Hermes가 분류하고 PR 체크리스트를 만드는 실험</li>
+            <li>회의록과 발표 자료를 LLM Wiki로 축적하는 지식베이스</li>
+            <li>남는 안드로이드 폰을 Hermes 음성 입력 장치로 쓰는 미니 프로젝트</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section band" id="sessions" aria-labelledby="sessions-title" data-audience="non-attendee-guide">
+      <div class="section-head">
+        <h2 id="sessions-title">발표별 상세 보기</h2>
+        <p>사진은 별도 나열하지 않고, 해당 발표를 이해하는 데 필요한 위치에 넣었습니다. 디테일은 전사록과 요약, 사진 화면, 공개 repo를 대조해 정리했습니다.</p>
+      </div>
+      <p class="note">팜플렛 순서와 실제 진행은 일부 달랐습니다. 사진의 EXIF 시간은 보조 근거로만 쓰고, 실제 설명은 전사록 흐름을 우선했습니다.</p>
+
+      <div class="session-list">
+        <article class="session-card session-opening">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">오프닝</span><span>Instruct.KR / Hermes 업데이트</span></div>
+              <h3>왜 Hermes 밋업이었나: “데모 중심으로 에이전트 운영을 보여주자”</h3>
+              <p class="session-summary">행사는 발표 슬라이드보다 실제 데모를 강조했습니다. Hermes의 최근 업데이트는 멀티 에이전트 칸반, 장기 목표, 스킬 큐레이터, 상태 관리였습니다.</p>
+              <ul class="catch-list">
+                <li>캐치할 것: 에이전트는 모델 하나가 아니라 상태, 메모리, 도구, 종료 조건까지 포함한 운영 시스템입니다.</li>
+                <li>HSMU 적용: 동아리 프로젝트도 “작업 상태가 보이는 AI 운영판”으로 관리할 수 있습니다.</li>
+              </ul>
+            </div>
+            <figure class="session-media">
+              <img src="site-assets/opening.webp" alt="Instruct.KR 오픈 커뮤니티 소개 화면" loading="lazy" width="1400" height="788">
+              <figcaption>EXIF 14:18:15. Instruct.KR 오픈 커뮤니티와 Hermes Seoul 소개 화면.</figcaption>
+            </figure>
+          </div>
+          <details class="detail-drawer" data-detail="opening-hermes-update">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>발표 흐름</h4>
+                  <ul>
+                    <li>행사 신청자가 많아 GPT 기반 적합도 탐색으로 선발했다고 설명했습니다.</li>
+                    <li>발표는 각자 repo와 실제 실행 화면을 보여주는 데모형 포맷으로 구성됐습니다.</li>
+                    <li>Hermes의 업데이트로 멀티 에이전트 칸반, Codex Goal, 스킬 큐레이터가 언급됐습니다.</li>
+                  </ul>
+                </div>
+                <div class="detail-box">
+                  <h4>처음 보는 학생을 위한 해석</h4>
+                  <p>Hermes는 “AI 모델”이 아니라 “AI가 장기간 일하도록 도구와 상태를 관리하는 작업 환경”에 가깝습니다. 그래서 발표 내내 메모리, 칸반, 스킬, 종료 조건 같은 운영 장치가 반복됐습니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="session-card session-salomon">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">Jay Salmon / Salomon</span><span>oh-my-hermes</span></div>
+              <h3>Hermes를 “가상 CTO”처럼 쓰는 워크플로우</h3>
+              <p class="session-summary">Salomon은 기존 AI 코딩이 여전히 수동 개입이 많다는 문제에서 출발했습니다. Hermes를 서버에 두고 Telegram, Slack, Discord, 터미널로 지시하면, 경험을 스킬로 저장하고 다음 작업에 재사용하는 구조를 설명했습니다.</p>
+              <ul class="catch-list">
+                <li>핵심: CTO가 하는 기획, 개발, 배포, 모니터링, 보안 점검을 역할별 에이전트와 스킬로 나눕니다.</li>
+                <li>repo: <a href="https://github.com/Salomondiei08/oh-my-hermes" target="_blank" rel="noopener">Salomondiei08/oh-my-hermes</a></li>
+              </ul>
+            </div>
+            <figure class="session-media">
+              <img src="site-assets/salomon-repo.webp" alt="Salomondiei08 oh-my-hermes GitHub 저장소가 휴대폰에 표시된 화면" loading="lazy" width="1100" height="619">
+              <figcaption>EXIF 14:42:36. QR로 공유된 `oh-my-hermes` repo 화면.</figcaption>
+            </figure>
+          </div>
+          <details class="detail-drawer" data-detail="salomon-oh-my-hermes">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>발표 흐름</h4>
+                  <ul>
+                    <li>ChatGPT, Claude Code, Codex를 오가며 사람이 수동으로 조율하는 현재 AI 코딩 방식을 문제로 잡았습니다.</li>
+                    <li>Hermes는 작업 경험을 <button class="term" data-term="skill">스킬</button>로 저장해 다음 작업에 재사용할 수 있다는 점을 강조했습니다.</li>
+                    <li>GitHub, Vercel, Supabase 토큰을 한 번 연결하면 repo 생성, 배포, DB 구성까지 이어지는 데모를 설명했습니다.</li>
+                  </ul>
+                </div>
+                <div class="detail-box">
+                  <h4>oh-my-hermes repo 요약</h4>
+                  <p>README 기준으로 이 repo는 Hermes에 CTO, PM, Dev, QA, Ops 역할과 20개 스킬을 얹는 “운영 레이어”입니다. Vercel, Supabase, Sentry, Uptime Kuma, Slack webhook 같은 기본값을 전제로 아이디어에서 배포와 운영까지 이어지게 합니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>HSMU가 가져갈 것</h4>
+                  <p>동아리 프로젝트 템플릿으로 바꾸면 “아이디어 입력 → repo 만들기 → 이슈 생성 → 배포 체크 → Slack/Discord 알림”까지 하나의 실습 흐름으로 만들 수 있습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>주의점</h4>
+                  <p><button class="term" data-term="api-token">API 토큰</button>을 다루므로 교육용 실습에서는 권한을 최소화하고, 실제 계정이 아닌 테스트 조직과 테스트 프로젝트를 써야 합니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="session-card session-k-skill">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">Kimdongyu</span><span>K-Skill</span></div>
+              <h3>한국에서 실제로 쓰는 파일과 서비스를 AI가 다루게 하기</h3>
+              <p class="session-summary">K-Skill은 한국 로컬 맥락을 AI 에이전트에 붙이는 스킬 모음입니다. KBO+기상청, 부동산 경매와 실거래가, 등기부등본, HWP 서류 자동화가 예시로 나왔습니다.</p>
+              <ul class="catch-list">
+                <li>핵심: 외국산 모델이 한국의 “물정”을 모를 때, 스킬이 현실 데이터를 연결합니다.</li>
+                <li>repo: <a href="https://github.com/NomaDamas/k-skill" target="_blank" rel="noopener">NomaDamas/k-skill</a></li>
+              </ul>
+            </div>
+            <figure class="session-media">
+              <img src="site-assets/k-skill.webp" alt="K-Skill 발표 중 한국 부동산 자동화 데모 화면" loading="lazy" width="1200" height="675">
+              <figcaption>EXIF 14:57:31. K-Skill 한국 로컬 자동화 발표 화면.</figcaption>
+            </figure>
+          </div>
+          <details class="detail-drawer" data-detail="k-skill">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>나온 데모</h4>
+                  <ul>
+                    <li>KBO 경기 일정과 기상청 예보를 합쳐 우천 취소 위험을 판단합니다.</li>
+                    <li>부동산 경매 공고, 실거래가, 등기부등본 장바구니, 관련 뉴스와 법령 검색을 연결합니다.</li>
+                    <li>RHWP 기반으로 HWP 양식을 읽고 수정해 법인 등기 서류 같은 작업을 자동화합니다.</li>
+                  </ul>
+                </div>
+                <div class="detail-box">
+                  <h4>학생이 이해할 포인트</h4>
+                  <p>AI가 똑똑해도 실제 서비스에 붙지 않으면 쓸 일이 적습니다. K-Skill의 가치는 “한국인이 실제로 쓰는 데이터와 파일 형식”에 에이전트를 연결했다는 점입니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>HSMU 실습 아이디어</h4>
+                  <p>학교 공지, 동아리 회계 양식, 지원서 HWP, 행사 장소 날씨와 교통 안내처럼 한국형 문서와 데이터를 다루는 미니 스킬을 만들 수 있습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>발표에서 나온 경고</h4>
+                  <p>모델이 “HWP 편집은 별로 안 쓸 것”처럼 한국 현실과 어긋난 판단을 할 수 있습니다. 그래서 로컬 맥락을 스킬과 데이터로 보강해야 합니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="session-card session-accessibility">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">김천옥</span><span>접근성 / 브라우저 자동화</span></div>
+              <h3>“듣는 웹”에서 “협업하는 웹”으로</h3>
+              <p class="session-summary">시각장애인은 스크린리더로 웹을 소리로 듣지만 복잡한 UI에서는 헤매기 쉽습니다. 발표는 Hermes와 <button class="term" data-term="cdp">Playwright/CDP</button>가 웹 탐색과 입력을 대신해 줄 수 있음을 보여줬습니다.</p>
+              <ul class="catch-list">
+                <li>핵심: AI가 잘 접근할 수 있는 웹은 사람에게도 더 접근성이 좋습니다.</li>
+                <li>HSMU 적용: 동아리 웹사이트를 에이전트 친화성 체크리스트로 점검할 수 있습니다.</li>
+              </ul>
+            </div>
+            <figure class="session-media">
+              <img src="site-assets/accessibility.webp" alt="Hermes와 브라우저 자동화로 쇼핑몰을 탐색하는 접근성 데모 화면" loading="lazy" width="1200" height="675">
+              <figcaption>EXIF 15:17:19. 쇼핑몰 탐색과 제품 추천을 브라우저 자동화로 보조하는 데모.</figcaption>
+            </figure>
+          </div>
+          <details class="detail-drawer" data-detail="accessibility-browser">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>문제 정의</h4>
+                  <p>스크린리더는 화면을 선형으로 읽기 때문에 “버튼인지 링크인지”, “왜 안 눌리는지”, “검색 결과가 어디인지”를 찾는 데 시간이 많이 듭니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>해결 아이디어</h4>
+                  <p>에이전트가 브라우저를 조작해 UI 탐색을 맡고, 사용자는 목적과 판단에 집중합니다. 발표에서는 쿠팡 검색과 제품 탐색이 예시로 나왔습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>현실 장벽</h4>
+                  <ul>
+                    <li>Windows와 WSL에서 브라우저 연결이 어려울 수 있습니다.</li>
+                    <li>CDP 연결은 개인정보와 보안 면적을 넓힙니다.</li>
+                    <li>많은 웹이 AI에게 맥락을 잘 주지 않는 Non-Agentic 구조입니다.</li>
+                  </ul>
+                </div>
+                <div class="detail-box">
+                  <h4>HSMU 체크리스트</h4>
+                  <p>버튼 라벨, 폼 라벨, 헤딩 구조, 포커스 이동, ARIA, 봇/자동화 차단 정책을 점검하면 접근성과 AI 친화성을 동시에 개선할 수 있습니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="session-card session-ouroboros">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">Ouroboros / RLM-Forge</span><span>개발 워크플로우</span></div>
+              <h3>모호한 요청을 명세와 근거로 바꾸는 방법</h3>
+              <p class="session-summary">Ouroboros는 사람의 모호한 목표를 질문과 계약으로 바꾸는 Agent OS 성격의 도구로 설명됐습니다. RLM-Forge는 긴 자료를 작은 단위로 나눠 추론하고 다시 합치는 방식입니다.</p>
+              <ul class="catch-list">
+                <li>repo: <a href="https://github.com/Q00/ouroboros" target="_blank" rel="noopener">Q00/ouroboros</a>, <a href="https://github.com/Q00/rlm-forge" target="_blank" rel="noopener">Q00/rlm-forge</a></li>
+                <li>핵심: AI가 장기 작업을 하려면 중간 계약, 근거, 검증이 필요합니다.</li>
+              </ul>
+            </div>
+            <div class="session-media concept-diagram" aria-label="Ouroboros RLM 개념 다이어그램">
+              <div class="flow-row">
+                <div class="flow-node">모호한 목표</div>
+                <div class="flow-node">질문과 계약</div>
+                <div class="flow-node">작은 추론 단위</div>
+                <div class="flow-node">근거 기반 답변</div>
+              </div>
+              <p class="caption">전사록 기준 핵심 구조를 학생용으로 단순화한 흐름입니다.</p>
+            </div>
+          </div>
+          <details class="detail-drawer" data-detail="ouroboros-rlm">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>발표 흐름</h4>
+                  <ul>
+                    <li>Ouroboros가 고난도 시뮬레이션 벤치마크에서 좋은 결과를 낸 사례가 소개됐습니다.</li>
+                    <li>RLM은 긴 컨텍스트를 작은 조각으로 나누고 자식 LLM 호출 결과를 부모 답변으로 합치는 방식입니다.</li>
+                    <li>TraceGuard는 답변이 근거에 기반했는지 확인하는 검증 계층으로 설명됐습니다.</li>
+                  </ul>
+                </div>
+                <div class="detail-box">
+                  <h4>처음 보는 학생을 위한 해석</h4>
+                  <p>“AI에게 바로 만들어 달라”보다 “요구를 먼저 명확히 만들고, 근거가 있는지 계속 확인하자”는 발표였습니다. 동아리 프로젝트 기획서 자동화와 잘 맞습니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="session-card session-kanban">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">Hermes Kanban</span><span>멀티 에이전트 작업판</span></div>
+              <h3>칸반은 “상태표”가 아니라 에이전트 작업 큐다</h3>
+              <p class="session-summary">칸반 발표는 큰 작업을 작은 카드로 나누고, Triage에서 아이디어를 다듬은 뒤 To-do, Assign, Ready, Worker로 넘기는 흐름을 설명했습니다.</p>
+              <ul class="catch-list">
+                <li>핵심: Ready는 워커가 소비 가능한 상태이고, Blocked는 사람이 봐야 하는 상태입니다.</li>
+                <li>관련 문서: <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban-tutorial" target="_blank" rel="noopener">Hermes Kanban Tutorial</a></li>
+              </ul>
+            </div>
+            <figure class="session-media">
+              <img src="site-assets/kanban.webp" alt="Hermes Kanban 발표 화면" loading="lazy" width="1200" height="675">
+              <figcaption>EXIF 15:43:25. 상태는 컬럼 이름이 아니라 다음 행동을 정하는 신호라는 설명.</figcaption>
+            </figure>
+          </div>
+          <details class="detail-drawer" data-detail="hermes-kanban">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>칸반 흐름</h4>
+                  <ul>
+                    <li>Triage: 아직 실행하지 않고, 아이디어를 댓글로 다듬는 상태입니다.</li>
+                    <li>To-do: 실행할 작은 작업으로 쪼갠 상태입니다.</li>
+                    <li>Assign/Ready: 알맞은 프로필에 배정하고 워커가 가져갈 준비가 된 상태입니다.</li>
+                    <li>Blocked: API 키, 외부 서비스, 판단 문제처럼 사람이 개입해야 하는 상태입니다.</li>
+                  </ul>
+                </div>
+                <div class="detail-box">
+                  <h4>멀티 프로필</h4>
+                  <p>프론트엔드, 백엔드, DBA, 마케팅처럼 프로필을 나누면 세션 기록과 스킬이 섞이지 않습니다. HSMU 프로젝트도 역할별 에이전트 실습으로 나눌 수 있습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>HSMU 실습</h4>
+                  <p>동아리 웹사이트 개선 이슈를 10개 카드로 쪼개고, 프론트/콘텐츠/QA 프로필이 각각 처리하게 만든 뒤 Blocked 카드를 사람이 해결하는 흐름을 실험해볼 수 있습니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="session-card session-github">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">GitHub 파이프라인</span><span>이슈 자동화</span></div>
+              <h3>GitHub 이슈를 Hermes 칸반으로 처리하기</h3>
+              <p class="session-summary">GitHub 웹훅을 받아 Task Queue에 넣고, Hermes가 이슈 처리, triage, 테스트, 개발, 리뷰, 머지 판단 흐름을 돕는 구조가 소개됐습니다.</p>
+              <ul class="catch-list">
+                <li>핵심: AI를 완전히 믿기보다 사람이 아는 제약을 명확히 주고, 마지막 판단은 사람이 합니다.</li>
+                <li>관련 용어: <button class="term" data-term="webhook">GitHub 웹훅</button></li>
+              </ul>
+            </div>
+            <figure class="session-media">
+              <img src="site-assets/github-pipeline.webp" alt="GitHub 이벤트와 Hermes Kanban을 연결하는 파이프라인 발표 화면" loading="lazy" width="1200" height="675">
+              <figcaption>EXIF 16:27:41. GitHub-PI Sandbox Kanban 파이프라인 화면.</figcaption>
+            </figure>
+          </div>
+          <details class="detail-drawer" data-detail="github-kanban-pipeline">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>구조</h4>
+                  <p>GitHub 이벤트를 웹훅으로 받고, Cloudflare 터널 같은 경로를 통해 작업 큐에 넣은 뒤, Hermes가 칸반에서 처리하게 하는 방식입니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>운영 판단</h4>
+                  <p>발표자는 비용 추정 같은 불필요한 기능을 제외하고, 이슈 수신은 반드시 웹훅으로 해야 한다는 식으로 사람이 아는 제약을 에이전트에게 명확히 전달했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>실패 처리</h4>
+                  <p>GitHub가 안 되거나 작업이 멈추면 칸반에서 Blocked로 드러납니다. 이때 사람이 터미널 Hermes나 웹 UI로 로그를 보고 우회합니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="session-card session-persona">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">김효열</span><span>에이전트 유용성 검증</span></div>
+              <h3>에이전트는 만들기보다 “쓸모 있는지 검증”이 어렵다</h3>
+              <p class="session-summary">에이전트 제품은 배포 비용, 개인정보, 책임, 정보 신뢰성까지 고려해야 실제 사용됩니다. 발표는 페르소나 평가 루프로 시장성과 개선점을 사전에 점검하는 방법을 소개했습니다.</p>
+              <ul class="catch-list">
+                <li>핵심: 여러 사용자 유형을 독립 에이전트로 평가해 오염을 줄입니다.</li>
+                <li>HSMU 적용: 프로젝트 발표 전, 가상 사용자 20명에게 피드백 받는 평가 루프를 만들 수 있습니다.</li>
+              </ul>
+            </div>
+            <div class="session-media concept-diagram" aria-label="페르소나 평가 흐름">
+              <div class="flow-row">
+                <div class="flow-node">YAML 기획</div>
+                <div class="flow-node">페르소나 평가</div>
+                <div class="flow-node">점수/개선점</div>
+                <div class="flow-node">MD 리포트</div>
+              </div>
+              <p class="caption">전사록에는 40문항 평가, 100개 이상 페르소나, Hermes 평가 점수 예시가 등장합니다.</p>
+            </div>
+          </div>
+          <details class="detail-drawer" data-detail="persona-evaluation">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>평가 흐름</h4>
+                  <ul>
+                    <li>서비스 컨셉을 YAML로 정리합니다.</li>
+                    <li>NVIDIA 페르소나 데이터셋 같은 대규모 사용자 유형으로 평가를 돌립니다.</li>
+                    <li>40문항 평가, 총점, 시장성, 개선점을 Markdown 리포트로 뽑습니다.</li>
+                  </ul>
+                </div>
+                <div class="detail-box">
+                  <h4>오염 방지</h4>
+                  <p>여러 페르소나를 한 세션에 넣으면 앞선 평가가 뒤 평가에 영향을 줄 수 있습니다. 발표자는 페르소나별 독립 에이전트로 평가해 오염을 줄이는 방식을 설명했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>학생용 해석</h4>
+                  <p>프로젝트를 만든 뒤 친구 몇 명에게 묻는 대신, 다양한 가상 사용자에게 먼저 피드백을 받아 리스크를 줄이는 방식입니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="session-card session-membase">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">황신혁 / Aris2</span><span>Membase / Memory Layer</span></div>
+              <h3>Hermes가 오래 기억하려면 메모리도 따로 관리해야 한다</h3>
+              <p class="session-summary">전사록에는 WebBase로 남은 구간이 있지만, 발표 화면과 공개 repo 기준으로 Hermes 플러그인은 Membase로 정리했습니다. 핵심은 작은 memory.md/user.md를 넘어서 외부 메모리 레이어를 붙이는 것입니다.</p>
+              <ul class="catch-list">
+                <li>핵심: 많이 저장하는 것보다 중요한 기억을 오염 없이 다시 찾는 것이 중요합니다.</li>
+                <li>repo: <a href="https://github.com/aristoapp/hermes-membase" target="_blank" rel="noopener">aristoapp/hermes-membase</a></li>
+              </ul>
+            </div>
+            <figure class="session-media">
+              <img src="site-assets/membase.webp" alt="Membase plugin 발표 화면" loading="lazy" width="1200" height="675">
+              <figcaption>EXIF 17:17:42. Hermes용 Membase plugin 발표 화면.</figcaption>
+            </figure>
+          </div>
+          <details class="detail-drawer" data-detail="membase-memory">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>문제</h4>
+                  <p>Hermes의 기본 memory.md와 user.md는 작고, 잘못된 정보가 계속 프롬프트에 들어가면 메모리 오염이 생깁니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>해결 방식</h4>
+                  <p><button class="term" data-term="vector-graph-db">벡터 검색과 그래프 DB</button>를 함께 써서 의미가 비슷한 정보와 사람/프로젝트/결정 사이 관계를 모두 찾습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>데모 예시</h4>
+                  <ul>
+                    <li>“나에 대해 알려줘”처럼 개인 맥락을 검색합니다.</li>
+                    <li>Slack, 캘린더, 프로젝트 업데이트에서 오늘 할 일을 가져옵니다.</li>
+                    <li>Codex에서 하던 작업을 이어서 하도록 맥락을 연결합니다.</li>
+                  </ul>
+                </div>
+                <div class="detail-box">
+                  <h4>HSMU 적용</h4>
+                  <p>동아리 회의, 프로젝트 결정, 담당자, 다음 작업을 기억하게 만들면 새 팀원이 들어와도 맥락을 빠르게 복구할 수 있습니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="session-card session-android">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">안드로이드 브릿지</span><span>음성/카메라 입력 장치</span></div>
+              <h3>남는 안드로이드 폰을 Hermes의 귀와 입으로 쓰기</h3>
+              <p class="session-summary">구형 안드로이드 폰은 카메라, 마이크, 스피커가 이미 있습니다. 발표는 폰을 입력/출력 브릿지로 쓰고, 실제 두뇌는 로컬 MLX나 GPT 같은 외부 모델에 맡기는 분리형 구조를 제안했습니다.</p>
+              <ul class="catch-list">
+                <li>핵심: 폰은 Body, 연결부는 Bridge, 추론 모델은 Brain입니다.</li>
+                <li>상태: GitHub 공개 예정으로 언급됐지만, 로컬 자료에서는 확정 URL을 확인하지 못했습니다.</li>
+              </ul>
+            </div>
+            <figure class="session-media">
+              <img src="site-assets/android-bridge.webp" alt="unused Android phone으로 Hermes smart speaker를 만드는 발표 화면" loading="lazy" width="1200" height="675">
+              <figcaption>EXIF 17:25:56. 구형 안드로이드 폰을 Hermes 스마트 스피커처럼 쓰는 발표.</figcaption>
+            </figure>
+          </div>
+          <details class="detail-drawer" data-detail="android-bridge">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>동작 루프</h4>
+                  <ul>
+                    <li>“Hey Ray” 같은 웨이크워드를 듣습니다.</li>
+                    <li>잠깐 듣고, 말이 끝났다고 판단하면 답을 생성합니다.</li>
+                    <li>20초가 지나면 다시 대기 상태로 돌아갑니다.</li>
+                  </ul>
+                </div>
+                <div class="detail-box">
+                  <h4>구조</h4>
+                  <p>안드로이드 기기는 카메라 보기, 음성 듣기, 답변 말하기를 맡고, 모델 추론과 툴콜링은 Mac mini, 로컬 서버, GPT 같은 외부 브레인에 맡깁니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>운영 팁</h4>
+                  <p>Tailscale로 원격 툴콜링을 연결하고, 리셋 버튼을 꼭 마련하라는 팁이 나왔습니다. TTS 품질과 속도도 체감 UX에 큰 영향을 줍니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>HSMU 실습</h4>
+                  <p>동아리방에 남는 폰을 두고 “오늘 회의 일정 알려줘”, “화이트보드 사진 설명해줘” 같은 데모를 만들 수 있습니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="session-card session-wiki">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">최재훈</span><span>LLM Wiki</span></div>
+              <h3>자료를 매번 검색하지 말고 살아 있는 위키로 축적하기</h3>
+              <p class="session-summary">LLM Wiki는 원본 자료를 읽고 Markdown 위키로 구조화하는 패턴입니다. raw 원본은 보존하고, schema.md, log.md, index.md를 중심으로 개념과 관계를 쌓습니다.</p>
+              <ul class="catch-list">
+                <li>원문: <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">Karpathy LLM Wiki gist</a></li>
+                <li>HSMU 적용: 회의록, 프로젝트 문서, 발표 자료를 계속 자라는 동아리 위키로 만들 수 있습니다.</li>
+              </ul>
+            </div>
+            <div class="session-media concept-diagram" aria-label="LLM Wiki 구조">
+              <div class="flow-row">
+                <div class="flow-node">raw 원본</div>
+                <div class="flow-node">ingest</div>
+                <div class="flow-node">schema/log/index</div>
+                <div class="flow-node">Obsidian 그래프</div>
+              </div>
+              <p class="caption">전사록의 LLM Wiki 설명을 학생용 흐름으로 단순화했습니다.</p>
+            </div>
+          </div>
+          <details class="detail-drawer" data-detail="llm-wiki">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>RAG와 다른 점</h4>
+                  <p><button class="term" data-term="rag">RAG</button>는 문서 조각을 검색해 답변에 붙이는 경우가 많습니다. LLM Wiki는 자료를 소화해 문서와 링크로 남겨 다음 질문에도 축적된 지식이 남습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>구성 파일</h4>
+                  <ul>
+                    <li>raw: 원본 자료를 그대로 보존합니다.</li>
+                    <li>schema.md: 어떤 구조로 위키를 만들지 규칙을 둡니다.</li>
+                    <li>log.md: 작업 기록을 남깁니다.</li>
+                    <li>index.md: 전체 위키의 시작점입니다.</li>
+                  </ul>
+                </div>
+                <div class="detail-box">
+                  <h4>데모 의미</h4>
+                  <p>Obsidian 같은 Markdown 뷰어로 열어 사람이 직접 고칠 수 있고, 의미 있는 질의 결과는 다시 위키에 들어가 다음 맥락이 됩니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="session-card session-kuma">
+          <div class="session-layout">
+            <div class="session-copy">
+              <div class="session-meta"><span class="pill">김수홍 / Alex</span><span>KUMA Studio Dispatch</span></div>
+              <h3>여러 에이전트가 동시에 일할 때 실패를 기록하는 법</h3>
+              <p class="session-summary">디스패치 발표는 약 18개 에이전트가 동시에 움직이는 상황에서 누가 누구에게 무엇을 보냈고, 무엇이 실패했는지를 원장처럼 남기는 시스템을 보여줬습니다.</p>
+              <ul class="catch-list">
+                <li>핵심: 실패는 위에서 찍어 내리는 게 아니라 작업자가 스스로 올리는 상태입니다.</li>
+                <li>HSMU 적용: 여러 팀이 동시에 만드는 프로젝트에서 작업 로그와 실패 기록을 남기는 운영 방식으로 배울 수 있습니다.</li>
+              </ul>
+            </div>
+            <figure class="session-media">
+              <img src="site-assets/kuma-dispatch.webp" alt="KUMA Studio 디스패치 데모 화면" loading="lazy" width="1200" height="675">
+              <figcaption>EXIF 18:09:57. KUMA Studio 디스패치와 다중 에이전트 작업 추적 화면.</figcaption>
+            </figure>
+          </div>
+          <details class="detail-drawer" data-detail="kuma-dispatch">
+            <summary>발표 디테일 보기</summary>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>발표 데모</h4>
+                  <p>10분 안에 작은 게임 비슷한 결과물을 만들도록 여러 에이전트를 동시에 돌렸습니다. 발표자는 실패가 거의 확실한 조건을 일부러 만들고, 실패가 어떻게 기록되는지 보여주려 했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>디스패치 구조</h4>
+                  <ul>
+                    <li>메시지는 이메일처럼 발신자, 수신자, 액션, 결과 기록 위치를 가집니다.</li>
+                    <li>완료, 실패, 플랜 상태 등을 6종 메시지 규약으로 관리합니다.</li>
+                    <li>플랜, 서브플랜, 디스패치가 계층적으로 연결됩니다.</li>
+                  </ul>
+                </div>
+                <div class="detail-box">
+                  <h4>운영 철학</h4>
+                  <p>역할은 고정하지 않고 플랜에서 그때그때 정합니다. 실패와 변경을 역으로 기록하면 다음 오케스트레이터가 이어받기 쉽습니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="repos" aria-labelledby="repos-title">
+      <div class="section-head">
+        <h2 id="repos-title">밋업에서 확인한 GitHub repo</h2>
+        <p>발표 카드 안에서도 연결했고, 필요한 사람이 바로 들어갈 수 있게 한 번 더 모았습니다.</p>
+      </div>
+      <div class="repo-grid">
+        <article class="card repo-card featured">
+          <img src="site-assets/salomon-repo.webp" alt="oh-my-hermes GitHub repo 화면" loading="lazy" width="1100" height="619">
+          <h3>Salomondiei08/oh-my-hermes</h3>
+          <p>Salomon이 QR로 공유한 repo. Hermes에 CTO, PM, Dev, QA, Ops 역할과 운영 스킬을 얹어 앱 제작, 배포, 모니터링 흐름을 잡아주는 레이어입니다.</p>
+          <a class="repo-link" href="https://github.com/Salomondiei08/oh-my-hermes" target="_blank" rel="noopener">GitHub 열기</a>
+        </article>
+        <article class="card repo-card">
+          <h3>NousResearch/hermes-agent</h3>
+          <p>이번 밋업의 중심 프로젝트. 서버에 설치해 메시징 채널, 스킬, 메모리, 장기 작업을 연결하는 오픈소스 AI 에이전트입니다.</p>
+          <a class="repo-link" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">GitHub 열기</a>
+        </article>
+        <article class="card repo-card">
+          <h3>Q00/ouroboros</h3>
+          <p>모호한 요구를 질문과 명세로 바꾸고, 에이전트가 설계 기반으로 움직이게 하는 Agent OS 성격의 프로젝트입니다.</p>
+          <a class="repo-link" href="https://github.com/Q00/ouroboros" target="_blank" rel="noopener">GitHub 열기</a>
+        </article>
+        <article class="card repo-card">
+          <h3>Q00/rlm-forge</h3>
+          <p>긴 문서와 근거 추론을 작은 단위로 쪼개고 다시 합치는 Recursive Language Model 실험입니다.</p>
+          <a class="repo-link" href="https://github.com/Q00/rlm-forge" target="_blank" rel="noopener">GitHub 열기</a>
+        </article>
+        <article class="card repo-card">
+          <h3>NomaDamas/k-skill</h3>
+          <p>HWP, KBO, 한국 날씨, 부동산 등 국내 작업에 맞춘 Hermes/AI 에이전트 스킬 모음입니다.</p>
+          <a class="repo-link" href="https://github.com/NomaDamas/k-skill" target="_blank" rel="noopener">GitHub 열기</a>
+        </article>
+        <article class="card repo-card">
+          <h3>aristoapp/hermes-membase</h3>
+          <p>Hermes Agent에 장기 기억, 하이브리드 검색, 지식 그래프 기반 맥락 관리를 붙이는 플러그인입니다.</p>
+          <a class="repo-link" href="https://github.com/aristoapp/hermes-membase" target="_blank" rel="noopener">GitHub 열기</a>
+        </article>
+        <article class="card repo-card">
+          <h3>Karpathy LLM Wiki gist</h3>
+          <p>AI가 원본 자료를 읽고 Markdown 위키로 지식을 축적하는 패턴의 원문입니다. Hermes의 LLM Wiki 설명과 연결됩니다.</p>
+          <a class="repo-link" href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">Gist 열기</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section band" id="sources" aria-labelledby="sources-title">
+      <div class="section-head">
+        <h2 id="sources-title">검토와 정정 메모</h2>
+        <p>자동 전사록에는 사람 이름과 고유명사 오류가 섞여 있었습니다. 세션별 디테일은 전사록, 요약, 팜플렛, 사진 화면, 공개 GitHub 자료를 함께 대조했습니다.</p>
+      </div>
+      <ul class="source-list">
+        <li>공식 행사 정보: <a href="https://luma.com/1cwwvh0p?tk=PuQI85" target="_blank" rel="noopener">Luma - Hermes Agent Community Meetup @ Seoul</a></li>
+        <li>장소와 시간: 로컬 밋업 팜플렛과 Luma 정보를 기준으로 정리했습니다.</li>
+        <li>사진은 단독 갤러리로 쓰지 않고, 해당 발표를 이해하는 근거 화면으로만 배치했습니다.</li>
+        <li>Salomon repo는 사진의 QR 화면과 GitHub README를 기준으로 <a href="https://github.com/Salomondiei08/oh-my-hermes" target="_blank" rel="noopener">oh-my-hermes</a>를 추가했습니다.</li>
+        <li>WebBase/Membase 표기는 전사록과 발표 화면이 달라 혼동이 있었고, 공개 repo 기준으로 Hermes 플러그인은 Membase로 표기했습니다.</li>
+        <li>안드로이드 브릿지 repo는 전사록 기준 공개 예정으로 언급됐고, 폴더 자료에서는 확정 링크를 찾지 못했습니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <aside id="glossary-panel" class="glossary-panel" aria-label="용어 사전" aria-live="polite">
+    <button class="glossary-toggle" id="glossary-toggle" type="button" aria-expanded="false">
+      <span>용어 사전</span>
+      <span aria-hidden="true">열기</span>
+    </button>
+    <div class="glossary-body">
+      <div class="glossary-title">
+        <h2 id="glossary-term">AI 에이전트</h2>
+        <button class="close" id="glossary-close" type="button" aria-label="용어 사전 닫기">×</button>
+      </div>
+      <p id="glossary-definition">사람의 지시를 받아 도구를 쓰고, 파일이나 웹을 다루며, 여러 단계를 이어서 처리하는 AI 작업자입니다.</p>
+      <p id="glossary-example">비유: 질문에 답만 하는 검색창이 아니라, 해야 할 일을 체크리스트로 나눠 실제로 움직이는 조수입니다.</p>
+      <div class="glossary-tags" id="glossary-tags" aria-label="다른 용어 보기"></div>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <strong>HSMU Makers Hermes 밋업 요약</strong>
+      <p>로컬 전사록, 요약, 팜플렛, 사진/영상, Luma 정보, 공개 GitHub repo를 대조해 만든 정적 HTML 자료입니다.</p>
+    </div>
+  </footer>
+
+  <script>
+    const glossary = {
+      "ai-agent": {
+        title: "AI 에이전트",
+        definition: "사람의 지시를 받아 도구를 쓰고, 파일이나 웹을 다루며, 여러 단계를 이어서 처리하는 AI 작업자입니다.",
+        example: "비유: 질문에 답만 하는 검색창이 아니라, 해야 할 일을 체크리스트로 나눠 실제로 움직이는 조수입니다."
+      },
+      skill: {
+        title: "스킬",
+        definition: "AI가 반복 작업을 더 잘하기 위해 저장해 두는 절차서입니다. Hermes는 경험에서 이런 절차를 만들고 고칠 수 있습니다.",
+        example: "비유: 매번 새로 설명하지 않아도 되는 레시피 카드입니다."
+      },
+      kanban: {
+        title: "칸반",
+        definition: "해야 할 일, 진행 중, 막힘, 완료 같은 상태로 작업 카드를 옮기며 흐름을 관리하는 보드입니다.",
+        example: "비유: 포스트잇으로 팀 작업 현황을 한눈에 보는 화이트보드입니다."
+      },
+      "api-token": {
+        title: "API 토큰",
+        definition: "GitHub나 Vercel 같은 서비스에 프로그램이 대신 접근할 수 있게 해주는 비밀 열쇠입니다.",
+        example: "주의: 노출되면 저장소 생성, 배포, 데이터 접근 같은 권한이 악용될 수 있습니다."
+      },
+      cdp: {
+        title: "CDP / Playwright",
+        definition: "브라우저를 사람이 클릭하듯 프로그램으로 조작하고 화면 상태를 읽는 기술입니다.",
+        example: "예: 웹사이트를 열고, 버튼을 누르고, 결과를 읽어 요약하는 자동화."
+      },
+      webhook: {
+        title: "GitHub 웹훅",
+        definition: "이슈 생성, PR 업데이트 같은 사건이 생겼을 때 다른 서버에 자동으로 알려주는 GitHub 알림 방식입니다.",
+        example: "예: 새 이슈가 생기면 Hermes 작업 큐에 자동으로 카드를 만드는 흐름."
+      },
+      "vector-graph-db": {
+        title: "벡터 검색과 그래프 DB",
+        definition: "벡터 검색은 의미가 비슷한 문장을 찾고, 그래프 DB는 사람과 사건과 프로젝트 사이의 관계를 저장합니다.",
+        example: "비유: 단어 검색뿐 아니라 누가 누구와 연결되어 있는지도 기억하는 주소록입니다."
+      },
+      rag: {
+        title: "RAG",
+        definition: "문서를 검색해 관련 조각을 가져오고, 그 조각을 바탕으로 답변하게 하는 방식입니다.",
+        example: "비유: 답하기 전에 책장에서 관련 페이지를 찾아 옆에 펼쳐두는 방식입니다."
+      },
+      "llm-wiki": {
+        title: "LLM Wiki",
+        definition: "AI가 원본 자료를 읽고 Markdown 위키로 정리해, 지식이 매번 사라지지 않고 계속 쌓이게 하는 패턴입니다.",
+        example: "비유: 검색 결과를 매번 다시 읽는 대신, 회의록과 결정 사항을 계속 업데이트하는 팀 위키입니다."
+      }
+    };
+
+    const panel = document.getElementById("glossary-panel");
+    const toggle = document.getElementById("glossary-toggle");
+    const closeButton = document.getElementById("glossary-close");
+    const termTitle = document.getElementById("glossary-term");
+    const definition = document.getElementById("glossary-definition");
+    const example = document.getElementById("glossary-example");
+    const tags = document.getElementById("glossary-tags");
+
+    function openPanel() {
+      panel.classList.add("is-open");
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.lastElementChild.textContent = "닫기";
+    }
+
+    function closePanel() {
+      panel.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.lastElementChild.textContent = "열기";
+    }
+
+    function showTerm(key) {
+      const item = glossary[key] || glossary["ai-agent"];
+      termTitle.textContent = item.title;
+      definition.textContent = item.definition;
+      example.textContent = item.example;
+      openPanel();
+    }
+
+    document.querySelectorAll("[data-term]").forEach((button) => {
+      button.addEventListener("click", () => showTerm(button.dataset.term));
+    });
+
+    Object.entries(glossary).forEach(([key, item]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = item.title;
+      button.addEventListener("click", () => showTerm(key));
+      tags.appendChild(button);
+    });
+
+    toggle.addEventListener("click", () => {
+      if (panel.classList.contains("is-open")) {
+        closePanel();
+      } else {
+        openPanel();
+      }
+    });
+
+    closeButton.addEventListener("click", closePanel);
+  </script>
+</body>
+</html>
